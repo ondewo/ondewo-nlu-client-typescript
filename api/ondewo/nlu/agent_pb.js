@@ -3683,7 +3683,8 @@ proto.ondewo.nlu.CreateAgentRequest.prototype.toObject = function(opt_includeIns
 proto.ondewo.nlu.CreateAgentRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
 agent: (f = msg.getAgent()) && proto.ondewo.nlu.Agent.toObject(includeInstance, f),
-agentView: jspb.Message.getFieldWithDefault(msg, 2, 0)
+agentView: jspb.Message.getFieldWithDefault(msg, 2, 0),
+skipSystemEntities: jspb.Message.getBooleanFieldWithDefault(msg, 3, false)
   };
 
   if (includeInstance) {
@@ -3729,6 +3730,10 @@ proto.ondewo.nlu.CreateAgentRequest.deserializeBinaryFromReader = function(msg, 
       var value = /** @type {!proto.ondewo.nlu.AgentView} */ (reader.readEnum());
       msg.setAgentView(value);
       break;
+    case 3:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setSkipSystemEntities(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -3770,6 +3775,13 @@ proto.ondewo.nlu.CreateAgentRequest.serializeBinaryToWriter = function(message, 
   if (f !== 0.0) {
     writer.writeEnum(
       2,
+      f
+    );
+  }
+  f = message.getSkipSystemEntities();
+  if (f) {
+    writer.writeBool(
+      3,
       f
     );
   }
@@ -3828,6 +3840,24 @@ proto.ondewo.nlu.CreateAgentRequest.prototype.getAgentView = function() {
  */
 proto.ondewo.nlu.CreateAgentRequest.prototype.setAgentView = function(value) {
   return jspb.Message.setProto3EnumField(this, 2, value);
+};
+
+
+/**
+ * optional bool skip_system_entities = 3;
+ * @return {boolean}
+ */
+proto.ondewo.nlu.CreateAgentRequest.prototype.getSkipSystemEntities = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.ondewo.nlu.CreateAgentRequest} returns this
+ */
+proto.ondewo.nlu.CreateAgentRequest.prototype.setSkipSystemEntities = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 3, value);
 };
 
 
