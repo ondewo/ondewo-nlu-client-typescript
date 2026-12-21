@@ -1526,6 +1526,11 @@ export class LlmTelemetryReport extends jspb.Message {
   clearBaseUrlsUsedList(): LlmTelemetryReport;
   addBaseUrlsUsed(value?: LlmBaseUrlUsage, index?: number): LlmBaseUrlUsage;
 
+  getLlmAgentNodeEventsList(): Array<LlmAgentNodeEvent>;
+  setLlmAgentNodeEventsList(value: Array<LlmAgentNodeEvent>): LlmTelemetryReport;
+  clearLlmAgentNodeEventsList(): LlmTelemetryReport;
+  addLlmAgentNodeEvents(value?: LlmAgentNodeEvent, index?: number): LlmAgentNodeEvent;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): LlmTelemetryReport.AsObject;
   static toObject(includeInstance: boolean, msg: LlmTelemetryReport): LlmTelemetryReport.AsObject;
@@ -1557,6 +1562,7 @@ export namespace LlmTelemetryReport {
     toolCallDurationSecondsTotal: number;
     safetyStats?: LlmSafetyStats.AsObject;
     baseUrlsUsedList: Array<LlmBaseUrlUsage.AsObject>;
+    llmAgentNodeEventsList: Array<LlmAgentNodeEvent.AsObject>;
   };
 }
 
@@ -6459,6 +6465,256 @@ export namespace GetAudioFileOfSessionRequest {
   };
 }
 
+export class LlmAgentTeamRun extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LlmAgentTeamRun.AsObject);
+  getName(): string;
+  setName(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunSessionId(): string;
+  setLlmAgentTeamRunSessionId(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunSessionStepId(): string;
+  setLlmAgentTeamRunSessionStepId(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunCcaiServiceName(): string;
+  setLlmAgentTeamRunCcaiServiceName(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunCcaiServiceDisplayName(): string;
+  setLlmAgentTeamRunCcaiServiceDisplayName(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunLanguageCode(): string;
+  setLlmAgentTeamRunLanguageCode(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunStartTime(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setLlmAgentTeamRunStartTime(value?: google_protobuf_timestamp_pb.Timestamp): LlmAgentTeamRun;
+  hasLlmAgentTeamRunStartTime(): boolean;
+  clearLlmAgentTeamRunStartTime(): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunDurationInS(): number;
+  setLlmAgentTeamRunDurationInS(value: number): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunStatus(): LlmAgentTeamRunStatus;
+  setLlmAgentTeamRunStatus(value: LlmAgentTeamRunStatus): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunNodeRunCount(): number;
+  setLlmAgentTeamRunNodeRunCount(value: number): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunUserQueryText(): string;
+  setLlmAgentTeamRunUserQueryText(value: string): LlmAgentTeamRun;
+
+  getLlmAgentTeamRunConfigHash(): string;
+  setLlmAgentTeamRunConfigHash(value: string): LlmAgentTeamRun;
+
+  getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreatedAt(value?: google_protobuf_timestamp_pb.Timestamp): LlmAgentTeamRun;
+  hasCreatedAt(): boolean;
+  clearCreatedAt(): LlmAgentTeamRun;
+
+  getCreatedBy(): string;
+  setCreatedBy(value: string): LlmAgentTeamRun;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LlmAgentTeamRun.AsObject;
+  static toObject(includeInstance: boolean, msg: LlmAgentTeamRun): LlmAgentTeamRun.AsObject;
+  static serializeBinaryToWriter(message: LlmAgentTeamRun, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LlmAgentTeamRun;
+  static deserializeBinaryFromReader(message: LlmAgentTeamRun, reader: jspb.BinaryReader): LlmAgentTeamRun;
+}
+
+export namespace LlmAgentTeamRun {
+  export type AsObject = {
+    name: string;
+    llmAgentTeamRunSessionId: string;
+    llmAgentTeamRunSessionStepId: string;
+    llmAgentTeamRunCcaiServiceName: string;
+    llmAgentTeamRunCcaiServiceDisplayName: string;
+    llmAgentTeamRunLanguageCode: string;
+    llmAgentTeamRunStartTime?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    llmAgentTeamRunDurationInS: number;
+    llmAgentTeamRunStatus: LlmAgentTeamRunStatus;
+    llmAgentTeamRunNodeRunCount: number;
+    llmAgentTeamRunUserQueryText: string;
+    llmAgentTeamRunConfigHash: string;
+    createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    createdBy: string;
+  };
+}
+
+export class LlmAgentTeamRunFilter extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LlmAgentTeamRunFilter.AsObject);
+  getCcaiServiceNamesList(): Array<string>;
+  setCcaiServiceNamesList(value: Array<string>): LlmAgentTeamRunFilter;
+  clearCcaiServiceNamesList(): LlmAgentTeamRunFilter;
+  addCcaiServiceNames(value: string, index?: number): LlmAgentTeamRunFilter;
+
+  getSessionIdsList(): Array<string>;
+  setSessionIdsList(value: Array<string>): LlmAgentTeamRunFilter;
+  clearSessionIdsList(): LlmAgentTeamRunFilter;
+  addSessionIds(value: string, index?: number): LlmAgentTeamRunFilter;
+
+  getStatusesList(): Array<LlmAgentTeamRunStatus>;
+  setStatusesList(value: Array<LlmAgentTeamRunStatus>): LlmAgentTeamRunFilter;
+  clearStatusesList(): LlmAgentTeamRunFilter;
+  addStatuses(value: LlmAgentTeamRunStatus, index?: number): LlmAgentTeamRunFilter;
+
+  getEarliest(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setEarliest(value?: google_protobuf_timestamp_pb.Timestamp): LlmAgentTeamRunFilter;
+  hasEarliest(): boolean;
+  clearEarliest(): LlmAgentTeamRunFilter;
+
+  getLatest(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setLatest(value?: google_protobuf_timestamp_pb.Timestamp): LlmAgentTeamRunFilter;
+  hasLatest(): boolean;
+  clearLatest(): LlmAgentTeamRunFilter;
+
+  getLanguageCodesList(): Array<string>;
+  setLanguageCodesList(value: Array<string>): LlmAgentTeamRunFilter;
+  clearLanguageCodesList(): LlmAgentTeamRunFilter;
+  addLanguageCodes(value: string, index?: number): LlmAgentTeamRunFilter;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LlmAgentTeamRunFilter.AsObject;
+  static toObject(includeInstance: boolean, msg: LlmAgentTeamRunFilter): LlmAgentTeamRunFilter.AsObject;
+  static serializeBinaryToWriter(message: LlmAgentTeamRunFilter, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LlmAgentTeamRunFilter;
+  static deserializeBinaryFromReader(message: LlmAgentTeamRunFilter, reader: jspb.BinaryReader): LlmAgentTeamRunFilter;
+}
+
+export namespace LlmAgentTeamRunFilter {
+  export type AsObject = {
+    ccaiServiceNamesList: Array<string>;
+    sessionIdsList: Array<string>;
+    statusesList: Array<LlmAgentTeamRunStatus>;
+    earliest?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    latest?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    languageCodesList: Array<string>;
+  };
+}
+
+export class ListLlmAgentTeamRunsRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: ListLlmAgentTeamRunsRequest.AsObject);
+  getParent(): string;
+  setParent(value: string): ListLlmAgentTeamRunsRequest;
+
+  getLlmAgentTeamRunFilter(): LlmAgentTeamRunFilter | undefined;
+  setLlmAgentTeamRunFilter(value?: LlmAgentTeamRunFilter): ListLlmAgentTeamRunsRequest;
+  hasLlmAgentTeamRunFilter(): boolean;
+  clearLlmAgentTeamRunFilter(): ListLlmAgentTeamRunsRequest;
+
+  getPageToken(): string;
+  setPageToken(value: string): ListLlmAgentTeamRunsRequest;
+
+  getFieldMask(): google_protobuf_field_mask_pb.FieldMask | undefined;
+  setFieldMask(value?: google_protobuf_field_mask_pb.FieldMask): ListLlmAgentTeamRunsRequest;
+  hasFieldMask(): boolean;
+  clearFieldMask(): ListLlmAgentTeamRunsRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListLlmAgentTeamRunsRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: ListLlmAgentTeamRunsRequest): ListLlmAgentTeamRunsRequest.AsObject;
+  static serializeBinaryToWriter(message: ListLlmAgentTeamRunsRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListLlmAgentTeamRunsRequest;
+  static deserializeBinaryFromReader(message: ListLlmAgentTeamRunsRequest, reader: jspb.BinaryReader): ListLlmAgentTeamRunsRequest;
+}
+
+export namespace ListLlmAgentTeamRunsRequest {
+  export type AsObject = {
+    parent: string;
+    llmAgentTeamRunFilter?: LlmAgentTeamRunFilter.AsObject;
+    pageToken: string;
+    fieldMask?: google_protobuf_field_mask_pb.FieldMask.AsObject;
+  };
+}
+
+export class ListLlmAgentTeamRunsResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: ListLlmAgentTeamRunsResponse.AsObject);
+  getLlmAgentTeamRunsList(): Array<LlmAgentTeamRun>;
+  setLlmAgentTeamRunsList(value: Array<LlmAgentTeamRun>): ListLlmAgentTeamRunsResponse;
+  clearLlmAgentTeamRunsList(): ListLlmAgentTeamRunsResponse;
+  addLlmAgentTeamRuns(value?: LlmAgentTeamRun, index?: number): LlmAgentTeamRun;
+
+  getNextPageToken(): string;
+  setNextPageToken(value: string): ListLlmAgentTeamRunsResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): ListLlmAgentTeamRunsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: ListLlmAgentTeamRunsResponse): ListLlmAgentTeamRunsResponse.AsObject;
+  static serializeBinaryToWriter(message: ListLlmAgentTeamRunsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): ListLlmAgentTeamRunsResponse;
+  static deserializeBinaryFromReader(message: ListLlmAgentTeamRunsResponse, reader: jspb.BinaryReader): ListLlmAgentTeamRunsResponse;
+}
+
+export namespace ListLlmAgentTeamRunsResponse {
+  export type AsObject = {
+    llmAgentTeamRunsList: Array<LlmAgentTeamRun.AsObject>;
+    nextPageToken: string;
+  };
+}
+
+export class GetLlmAgentTeamConfigSnapshotRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: GetLlmAgentTeamConfigSnapshotRequest.AsObject);
+  getParent(): string;
+  setParent(value: string): GetLlmAgentTeamConfigSnapshotRequest;
+
+  getConfigHash(): string;
+  setConfigHash(value: string): GetLlmAgentTeamConfigSnapshotRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): GetLlmAgentTeamConfigSnapshotRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: GetLlmAgentTeamConfigSnapshotRequest): GetLlmAgentTeamConfigSnapshotRequest.AsObject;
+  static serializeBinaryToWriter(message: GetLlmAgentTeamConfigSnapshotRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): GetLlmAgentTeamConfigSnapshotRequest;
+  static deserializeBinaryFromReader(message: GetLlmAgentTeamConfigSnapshotRequest, reader: jspb.BinaryReader): GetLlmAgentTeamConfigSnapshotRequest;
+}
+
+export namespace GetLlmAgentTeamConfigSnapshotRequest {
+  export type AsObject = {
+    parent: string;
+    configHash: string;
+  };
+}
+
+export class LlmAgentTeamConfigSnapshot extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LlmAgentTeamConfigSnapshot.AsObject);
+  getLlmAgentTeamConfigSnapshotConfigHash(): string;
+  setLlmAgentTeamConfigSnapshotConfigHash(value: string): LlmAgentTeamConfigSnapshot;
+
+  getLlmAgentTeamConfigSnapshotCcaiServiceName(): string;
+  setLlmAgentTeamConfigSnapshotCcaiServiceName(value: string): LlmAgentTeamConfigSnapshot;
+
+  getLlmAgentTeamConfigSnapshotCcaiServiceConfig(): google_protobuf_struct_pb.Struct | undefined;
+  setLlmAgentTeamConfigSnapshotCcaiServiceConfig(value?: google_protobuf_struct_pb.Struct): LlmAgentTeamConfigSnapshot;
+  hasLlmAgentTeamConfigSnapshotCcaiServiceConfig(): boolean;
+  clearLlmAgentTeamConfigSnapshotCcaiServiceConfig(): LlmAgentTeamConfigSnapshot;
+
+  getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setCreatedAt(value?: google_protobuf_timestamp_pb.Timestamp): LlmAgentTeamConfigSnapshot;
+  hasCreatedAt(): boolean;
+  clearCreatedAt(): LlmAgentTeamConfigSnapshot;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LlmAgentTeamConfigSnapshot.AsObject;
+  static toObject(includeInstance: boolean, msg: LlmAgentTeamConfigSnapshot): LlmAgentTeamConfigSnapshot.AsObject;
+  static serializeBinaryToWriter(message: LlmAgentTeamConfigSnapshot, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LlmAgentTeamConfigSnapshot;
+  static deserializeBinaryFromReader(message: LlmAgentTeamConfigSnapshot, reader: jspb.BinaryReader): LlmAgentTeamConfigSnapshot;
+}
+
+export namespace LlmAgentTeamConfigSnapshot {
+  export type AsObject = {
+    llmAgentTeamConfigSnapshotConfigHash: string;
+    llmAgentTeamConfigSnapshotCcaiServiceName: string;
+    llmAgentTeamConfigSnapshotCcaiServiceConfig?: google_protobuf_struct_pb.Struct.AsObject;
+    createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+  };
+}
+
 export enum TranscriptionType {
   TRANSCRIPTION_TYPE_UNSPECIFIED = 0,
   TRANSCRIPTION_TYPE_S2T = 1,
@@ -6600,4 +6856,10 @@ export enum AudioFileResourceType {
   AUDIO_FILE_RESOURCE_TYPE_T2S = 1,
   AUDIO_FILE_RESOURCE_TYPE_S2T = 2,
   AUDIO_FILE_RESOURCE_TYPE_S2T_AND_T2S = 3,
+}
+export enum LlmAgentTeamRunStatus {
+  LLM_AGENT_TEAM_RUN_STATUS_UNSPECIFIED = 0,
+  LLM_AGENT_TEAM_RUN_STATUS_COMPLETED = 1,
+  LLM_AGENT_TEAM_RUN_STATUS_FAILED = 2,
+  LLM_AGENT_TEAM_RUN_STATUS_STOPPED = 3,
 }

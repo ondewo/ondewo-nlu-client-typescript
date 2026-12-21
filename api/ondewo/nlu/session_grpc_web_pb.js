@@ -3273,5 +3273,127 @@ proto.ondewo.nlu.SessionsPromiseClient.prototype.listAudioFiles =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.ondewo.nlu.ListLlmAgentTeamRunsRequest,
+ *   !proto.ondewo.nlu.ListLlmAgentTeamRunsResponse>}
+ */
+const methodDescriptor_Sessions_ListLlmAgentTeamRuns = new grpc.web.MethodDescriptor(
+  '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+  grpc.web.MethodType.UNARY,
+  proto.ondewo.nlu.ListLlmAgentTeamRunsRequest,
+  proto.ondewo.nlu.ListLlmAgentTeamRunsResponse,
+  /**
+   * @param {!proto.ondewo.nlu.ListLlmAgentTeamRunsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.ondewo.nlu.ListLlmAgentTeamRunsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.ondewo.nlu.ListLlmAgentTeamRunsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.ondewo.nlu.ListLlmAgentTeamRunsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.ondewo.nlu.ListLlmAgentTeamRunsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.ondewo.nlu.SessionsClient.prototype.listLlmAgentTeamRuns =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+      request,
+      metadata || {},
+      methodDescriptor_Sessions_ListLlmAgentTeamRuns,
+      callback);
+};
+
+
+/**
+ * @param {!proto.ondewo.nlu.ListLlmAgentTeamRunsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.ondewo.nlu.ListLlmAgentTeamRunsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.ondewo.nlu.SessionsPromiseClient.prototype.listLlmAgentTeamRuns =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+      request,
+      metadata || {},
+      methodDescriptor_Sessions_ListLlmAgentTeamRuns);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest,
+ *   !proto.ondewo.nlu.LlmAgentTeamConfigSnapshot>}
+ */
+const methodDescriptor_Sessions_GetLlmAgentTeamConfigSnapshot = new grpc.web.MethodDescriptor(
+  '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+  grpc.web.MethodType.UNARY,
+  proto.ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest,
+  proto.ondewo.nlu.LlmAgentTeamConfigSnapshot,
+  /**
+   * @param {!proto.ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.ondewo.nlu.LlmAgentTeamConfigSnapshot.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.ondewo.nlu.LlmAgentTeamConfigSnapshot)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.ondewo.nlu.LlmAgentTeamConfigSnapshot>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.ondewo.nlu.SessionsClient.prototype.getLlmAgentTeamConfigSnapshot =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+      request,
+      metadata || {},
+      methodDescriptor_Sessions_GetLlmAgentTeamConfigSnapshot,
+      callback);
+};
+
+
+/**
+ * @param {!proto.ondewo.nlu.GetLlmAgentTeamConfigSnapshotRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.ondewo.nlu.LlmAgentTeamConfigSnapshot>}
+ *     Promise that resolves to the response
+ */
+proto.ondewo.nlu.SessionsPromiseClient.prototype.getLlmAgentTeamConfigSnapshot =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+      request,
+      metadata || {},
+      methodDescriptor_Sessions_GetLlmAgentTeamConfigSnapshot);
+};
+
+
 module.exports = proto.ondewo.nlu;
 

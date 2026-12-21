@@ -374,6 +374,20 @@ export class SessionsClient {
                response: ondewo_nlu_session_pb.ListAudioFilesResponse) => void
   ): grpcWeb.ClientReadableStream<ondewo_nlu_session_pb.ListAudioFilesResponse>;
 
+  listLlmAgentTeamRuns(
+    request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest,
+    metadata: grpcWeb.Metadata | undefined,
+    callback: (err: grpcWeb.RpcError,
+               response: ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse) => void
+  ): grpcWeb.ClientReadableStream<ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse>;
+
+  getLlmAgentTeamConfigSnapshot(
+    request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest,
+    metadata: grpcWeb.Metadata | undefined,
+    callback: (err: grpcWeb.RpcError,
+               response: ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot) => void
+  ): grpcWeb.ClientReadableStream<ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot>;
+
 }
 
 export class SessionsPromiseClient {
@@ -640,6 +654,16 @@ export class SessionsPromiseClient {
     request: ondewo_nlu_session_pb.ListAudioFilesRequest,
     metadata?: grpcWeb.Metadata
   ): Promise<ondewo_nlu_session_pb.ListAudioFilesResponse>;
+
+  listLlmAgentTeamRuns(
+    request: ondewo_nlu_session_pb.ListLlmAgentTeamRunsRequest,
+    metadata?: grpcWeb.Metadata
+  ): Promise<ondewo_nlu_session_pb.ListLlmAgentTeamRunsResponse>;
+
+  getLlmAgentTeamConfigSnapshot(
+    request: ondewo_nlu_session_pb.GetLlmAgentTeamConfigSnapshotRequest,
+    metadata?: grpcWeb.Metadata
+  ): Promise<ondewo_nlu_session_pb.LlmAgentTeamConfigSnapshot>;
 
 }
 
